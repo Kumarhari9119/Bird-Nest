@@ -1,0 +1,2249 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --primary: #285943;
+    --primary-dark: #173c2b;
+
+    --secondary: #d99b3d;
+
+    --cream: #f8f6ef;
+    --light: #ffffff;
+
+    --dark: #17201b;
+    --text: #56605a;
+    --muted: #89918b;
+
+    --border: #e5e7e4;
+
+    --shadow:
+        0 15px 50px rgba(25, 50, 35, 0.08);
+
+    --radius: 18px;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family: "Inter", sans-serif;
+
+    color: var(--dark);
+
+    background: var(--light);
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+img {
+    width: 100%;
+    display: block;
+}
+
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+
+/* =========================================
+   LOADER
+========================================= */
+
+#loader {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8f6ef,
+            #eef5ef
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    z-index: 99999;
+
+    transition:
+        opacity .5s ease,
+        visibility .5s ease;
+}
+
+
+#loader.hide {
+
+    opacity: 0;
+
+    visibility: hidden;
+}
+
+
+.loader-bird {
+
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 30px;
+
+    animation:
+        loaderFloat 1.4s infinite ease-in-out;
+}
+
+
+#loader h2 {
+
+    font-family: "Poppins", sans-serif;
+
+    margin-top: 18px;
+
+    font-size: 26px;
+}
+
+
+#loader p {
+
+    color: var(--muted);
+
+    margin-top: 4px;
+}
+
+
+.loader-bar {
+
+    width: 180px;
+
+    height: 4px;
+
+    margin-top: 20px;
+
+    border-radius: 10px;
+
+    background: #dfe7df;
+
+    overflow: hidden;
+}
+
+
+.loader-bar span {
+
+    display: block;
+
+    height: 100%;
+
+    width: 40%;
+
+    background: var(--primary);
+
+    animation:
+        loaderProgress 1.2s infinite ease-in-out;
+}
+
+
+@keyframes loaderFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+@keyframes loaderProgress {
+
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(450%);
+    }
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background:
+        rgba(255,255,255,.94);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom:
+        1px solid rgba(0,0,0,.05);
+}
+
+
+.nav-container {
+
+    width: min(1240px, 92%);
+
+    height: 76px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-weight: 800;
+
+    font-size: 23px;
+}
+
+
+.logo > span:last-child span {
+
+    color: var(--secondary);
+}
+
+
+.logo-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 18px;
+}
+
+
+nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+nav a {
+
+    color: #4d5751;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: .25s;
+}
+
+
+nav a:hover,
+nav a.active {
+
+    color: var(--primary);
+}
+
+
+.nav-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.search-btn,
+.cart-btn,
+.menu-btn {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border);
+
+    background: white;
+
+    color: var(--dark);
+
+    position: relative;
+}
+
+
+.cart-btn span {
+
+    position: absolute;
+
+    top: -5px;
+
+    right: -3px;
+
+    width: 18px;
+
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: var(--secondary);
+
+    color: white;
+
+    font-size: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.menu-btn {
+
+    display: none;
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(12,25,18,.94);
+
+    z-index: 5000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .3s;
+}
+
+
+.search-overlay.show {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+.search-box {
+
+    width: min(700px, 90%);
+
+    color: white;
+}
+
+
+.search-box h2 {
+
+    font-family: "Poppins";
+
+    margin-bottom: 20px;
+
+    font-size: 32px;
+}
+
+
+.search-input {
+
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+
+    color: var(--primary);
+}
+
+
+.search-input input {
+
+    border: none;
+
+    outline: none;
+
+    flex: 1;
+
+    font-size: 17px;
+}
+
+
+.close-search {
+
+    position: absolute;
+
+    right: 35px;
+
+    top: 30px;
+
+    background: none;
+
+    border: none;
+
+    color: white;
+
+    font-size: 30px;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+
+    min-height: 650px;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            110deg,
+            #f7f6ef 0%,
+            #edf5ed 60%,
+            #e5f0e7 100%
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+}
+
+
+.hero-content {
+
+    width: min(1240px, 92%);
+
+    margin: auto;
+
+    position: relative;
+
+    z-index: 2;
+
+    padding: 80px 0;
+
+    max-width: 1240px;
+}
+
+
+.hero-tag {
+
+    display: inline-flex;
+
+    gap: 8px;
+
+    align-items: center;
+
+    padding: 8px 13px;
+
+    border-radius: 30px;
+
+    background: rgba(40,89,67,.09);
+
+    color: var(--primary);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+}
+
+
+.hero h1 {
+
+    max-width: 650px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: clamp(44px, 6vw, 76px);
+
+    line-height: 1.06;
+
+    margin-top: 20px;
+
+    letter-spacing: -2px;
+}
+
+
+.hero h1 span {
+
+    color: var(--primary);
+}
+
+
+.hero p {
+
+    max-width: 590px;
+
+    color: var(--text);
+
+    margin-top: 24px;
+
+    font-size: 17px;
+}
+
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 32px;
+}
+
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 22px;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    transition: .25s;
+}
+
+
+.btn-primary {
+
+    background: var(--primary);
+
+    color: white;
+}
+
+
+.btn-primary:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+}
+
+
+.btn-outline {
+
+    border: 1px solid #cfd6d0;
+
+    background: white;
+}
+
+
+.btn-outline:hover {
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+}
+
+
+.btn-light {
+
+    background: white;
+
+    color: var(--primary);
+}
+
+
+.hero-trust {
+
+    display: flex;
+
+    gap: 24px;
+
+    margin-top: 30px;
+
+    flex-wrap: wrap;
+
+    font-size: 12px;
+
+    color: #59645d;
+}
+
+
+.hero-trust i {
+
+    color: var(--primary);
+
+    margin-right: 5px;
+}
+
+
+.hero-bird {
+
+    position: absolute;
+
+    width: 570px;
+
+    height: 570px;
+
+    right: 4%;
+
+    bottom: -30px;
+
+    z-index: 1;
+}
+
+
+.hero-bird img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+
+    position: relative;
+
+    z-index: 2;
+
+    filter:
+        drop-shadow(
+            0 30px 30px rgba(0,0,0,.12)
+        );
+}
+
+
+.bird-glow {
+
+    position: absolute;
+
+    inset: 70px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(217,155,61,.28),
+            transparent 70%
+        );
+}
+
+
+/* =========================================
+   LEGAL STRIP
+========================================= */
+
+.legal-strip {
+
+    background: #173c2b;
+
+    color: white;
+}
+
+
+.legal-container {
+
+    width: min(1200px, 92%);
+
+    margin: auto;
+
+    min-height: 95px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+.legal-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.1);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+
+.legal-container div:nth-child(2) {
+
+    flex: 1;
+}
+
+
+.legal-container strong {
+
+    font-size: 14px;
+}
+
+
+.legal-container p {
+
+    font-size: 12px;
+
+    opacity: .72;
+
+    max-width: 800px;
+}
+
+
+.legal-container > a {
+
+    white-space: nowrap;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.section {
+
+    width: min(1200px, 92%);
+
+    margin: auto;
+
+    padding: 100px 0;
+}
+
+
+.section-heading {
+
+    max-width: 650px;
+
+    margin-bottom: 45px;
+}
+
+
+.eyebrow {
+
+    color: var(--primary);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+
+    display: block;
+
+    margin-bottom: 10px;
+}
+
+
+.section-heading h2,
+.section-heading-row h2 {
+
+    font-family: "Poppins";
+
+    font-size: clamp(30px, 4vw, 44px);
+
+    line-height: 1.2;
+}
+
+
+.section-heading p {
+
+    color: var(--text);
+
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   CATEGORIES
+========================================= */
+
+.category-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 18px;
+}
+
+
+.category-card {
+
+    background: #f6f7f3;
+
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    transition: .3s;
+}
+
+
+.category-card:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow: var(--shadow);
+}
+
+
+.category-image {
+
+    height: 190px;
+
+    overflow: hidden;
+}
+
+
+.category-image img {
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: .5s;
+}
+
+
+.category-card:hover img {
+
+    transform: scale(1.05);
+}
+
+
+.category-content {
+
+    padding: 22px;
+}
+
+
+.category-content > span {
+
+    font-size: 11px;
+
+    color: var(--secondary);
+
+    font-weight: 800;
+}
+
+
+.category-content h3 {
+
+    font-family: "Poppins";
+
+    margin: 5px 0;
+
+    font-size: 20px;
+}
+
+
+.category-content p {
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    min-height: 62px;
+}
+
+
+.category-content strong {
+
+    color: var(--primary);
+
+    font-size: 12px;
+
+    display: inline-flex;
+
+    gap: 7px;
+
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   FEATURED BIRDS
+========================================= */
+
+.birds-section {
+
+    padding-top: 30px;
+}
+
+
+.section-heading-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    margin-bottom: 40px;
+}
+
+
+.view-all {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    font-size: 13px;
+}
+
+
+.bird-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 18px;
+}
+
+
+.bird-card {
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    background: white;
+
+    transition: .3s;
+}
+
+
+.bird-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow);
+}
+
+
+.bird-image {
+
+    height: 245px;
+
+    background: #f2f4ef;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.bird-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.status-badge {
+
+    position: absolute;
+
+    top: 12px;
+
+    left: 12px;
+
+    z-index: 2;
+
+    background: white;
+
+    color: var(--primary);
+
+    padding: 6px 9px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+
+.heart-btn {
+
+    position: absolute;
+
+    top: 12px;
+
+    right: 12px;
+
+    z-index: 2;
+
+    width: 34px;
+
+    height: 34px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: var(--primary);
+}
+
+
+.bird-info {
+
+    padding: 18px;
+}
+
+
+.bird-species {
+
+    font-size: 10px;
+
+    color: var(--secondary);
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: .8px;
+}
+
+
+.bird-info h3 {
+
+    font-family: "Poppins";
+
+    margin-top: 3px;
+}
+
+
+.scientific {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    font-style: italic;
+}
+
+
+.bird-details {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin: 15px 0;
+
+    flex-wrap: wrap;
+}
+
+
+.bird-details span {
+
+    background: #f4f6f3;
+
+    padding: 5px 7px;
+
+    border-radius: 5px;
+
+    font-size: 10px;
+
+    color: var(--text);
+}
+
+
+.bird-meta {
+
+    padding: 10px 0;
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 9px;
+
+    color: var(--muted);
+}
+
+
+.verified {
+
+    color: var(--primary);
+
+    font-weight: 700;
+}
+
+
+.bird-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-top: 14px;
+}
+
+
+.price {
+
+    font-family: "Poppins";
+
+    font-size: 20px;
+}
+
+
+.small-btn {
+
+    border: none;
+
+    background: var(--primary);
+
+    color: white;
+
+    border-radius: 8px;
+
+    padding: 9px 13px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   WHY SECTION
+========================================= */
+
+.why-section {
+
+    background: var(--cream);
+
+    padding: 100px 0;
+}
+
+
+.why-container {
+
+    width: min(1200px, 92%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+
+.why-image {
+
+    position: relative;
+
+    height: 560px;
+}
+
+
+.why-image img {
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 25px;
+}
+
+
+.experience-card {
+
+    position: absolute;
+
+    right: -30px;
+
+    bottom: 30px;
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+}
+
+
+.experience-card strong {
+
+    color: var(--primary);
+
+    font-family: "Poppins";
+
+    font-size: 28px;
+}
+
+
+.experience-card span {
+
+    font-size: 11px;
+
+    color: var(--text);
+}
+
+
+.why-content h2 {
+
+    font-family: "Poppins";
+
+    font-size: clamp(30px,4vw,45px);
+
+    line-height: 1.2;
+}
+
+
+.why-content > p {
+
+    color: var(--text);
+
+    margin: 20px 0 30px;
+}
+
+
+.why-list {
+
+    display: grid;
+
+    gap: 20px;
+}
+
+
+.why-list > div {
+
+    display: flex;
+
+    gap: 15px;
+}
+
+
+.why-list > div > i {
+
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: white;
+
+    color: var(--primary);
+}
+
+
+.why-list h4 {
+
+    font-size: 14px;
+}
+
+
+.why-list p {
+
+    color: var(--text);
+
+    font-size: 12px;
+
+    margin-top: 2px;
+}
+
+
+/* =========================================
+   BIRD ID
+========================================= */
+
+.bird-id-section {
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 100px 0;
+}
+
+
+.bird-id-container {
+
+    width: min(1100px,92%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        .9fr 1.1fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+
+.bird-id-container .eyebrow {
+
+    color: #d9b46d;
+}
+
+
+.bird-id-container h2 {
+
+    font-family: "Poppins";
+
+    font-size: 45px;
+
+    line-height: 1.2;
+}
+
+
+.bird-id-container p {
+
+    opacity: .75;
+
+    margin: 18px 0 25px;
+
+    max-width: 480px;
+}
+
+
+.bird-id-card {
+
+    background: white;
+
+    color: var(--dark);
+
+    border-radius: 22px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.2);
+}
+
+
+.id-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    color: var(--muted);
+
+    letter-spacing: 1px;
+}
+
+
+.id-header i {
+
+    color: var(--primary);
+
+    font-size: 20px;
+}
+
+
+.id-body {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin: 20px 0;
+}
+
+
+.id-bird {
+
+    width: 80px;
+
+    height: 80px;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+}
+
+
+.id-bird img {
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.id-info small {
+
+    font-size: 9px;
+
+    color: var(--muted);
+}
+
+
+.id-info h3 {
+
+    font-family: "Poppins";
+
+    font-size: 20px;
+}
+
+
+.id-status {
+
+    color: var(--primary);
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+.id-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 18px;
+
+    gap: 18px;
+}
+
+
+.id-grid small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 9px;
+}
+
+
+.id-grid strong {
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   SHOP CTA
+========================================= */
+
+.shop-cta {
+
+    padding: 100px 20px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #d9e7dc,
+            #f5eee0
+        );
+
+    text-align: center;
+}
+
+
+.shop-cta-content {
+
+    max-width: 650px;
+
+    margin: auto;
+}
+
+
+.shop-cta h2 {
+
+    font-family: "Poppins";
+
+    font-size: 46px;
+
+    line-height: 1.2;
+}
+
+
+.shop-cta p {
+
+    color: var(--text);
+
+    margin: 15px 0 25px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+#footer {
+
+    background: #101914;
+
+    color: white;
+
+    padding: 70px 0 25px;
+}
+
+
+.footer-container {
+
+    width: min(1200px,92%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr 1fr;
+
+    gap: 60px;
+}
+
+
+.footer-brand > p {
+
+    color: #9aa59e;
+
+    max-width: 300px;
+
+    margin: 18px 0;
+}
+
+
+.footer-logo {
+
+    color: white;
+}
+
+
+.social-icons {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+
+.social-icons a {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(255,255,255,.08);
+
+    transition: .25s;
+}
+
+
+.social-icons a:hover {
+
+    background: var(--secondary);
+
+    transform: translateY(-3px);
+}
+
+
+.footer-column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 11px;
+}
+
+
+.footer-column h4 {
+
+    font-family: "Poppins";
+
+    margin-bottom: 8px;
+}
+
+
+.footer-column a {
+
+    color: #9aa59e;
+
+    font-size: 12px;
+
+    transition: .2s;
+}
+
+
+.footer-column a:hover {
+
+    color: white;
+
+    transform: translateX(3px);
+}
+
+
+.footer-bottom {
+
+    width: min(1200px,92%);
+
+    margin: 55px auto 0;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #718078;
+
+    font-size: 10px;
+}
+
+
+.footer-bottom hr {
+
+    border: none;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   CART
+========================================= */
+
+.cart-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.45);
+
+    z-index: 3000;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .3s;
+}
+
+
+.cart-overlay.show {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+.cart-sidebar {
+
+    position: fixed;
+
+    top: 0;
+
+    right: 0;
+
+    height: 100vh;
+
+    width: min(420px,90%);
+
+    background: white;
+
+    z-index: 4000;
+
+    transform: translateX(100%);
+
+    transition: .35s;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.cart-sidebar.show {
+
+    transform: translateX(0);
+}
+
+
+.cart-header {
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.cart-header button {
+
+    border: none;
+
+    background: none;
+
+    font-size: 20px;
+}
+
+
+.cart-items {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 20px;
+}
+
+
+.empty-cart {
+
+    text-align: center;
+
+    margin-top: 100px;
+
+    color: var(--muted);
+}
+
+
+.empty-cart i {
+
+    font-size: 40px;
+
+    margin-bottom: 15px;
+}
+
+
+.empty-cart h4 {
+
+    color: var(--dark);
+
+    margin-bottom: 5px;
+}
+
+
+.empty-cart p {
+
+    font-size: 12px;
+}
+
+
+.cart-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.cart-item strong {
+
+    display: block;
+
+    font-size: 13px;
+}
+
+
+.cart-item span {
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+
+.remove-item {
+
+    border: none;
+
+    background: none;
+
+    color: #b54c4c;
+}
+
+
+.cart-footer {
+
+    padding: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.cart-total {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+}
+
+
+.cart-total strong {
+
+    font-family: "Poppins";
+
+    font-size: 20px;
+}
+
+
+.checkout-btn {
+
+    width: 100%;
+
+    border: none;
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:1000px) {
+
+    .category-grid,
+    .bird-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+
+    .hero-bird {
+
+        opacity: .35;
+
+        right: -120px;
+    }
+
+
+    .why-container,
+    .bird-id-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+
+
+    .why-image {
+
+        height: 450px;
+    }
+
+
+    .footer-container {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+
+@media(max-width:750px) {
+
+    nav {
+
+        position: fixed;
+
+        top: 76px;
+
+        left: 0;
+
+        width: 100%;
+
+        background: white;
+
+        padding: 20px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+        transform: translateY(-150%);
+
+        transition: .3s;
+
+        box-shadow: 0 20px 30px rgba(0,0,0,.08);
+    }
+
+
+    nav.show {
+
+        transform: translateY(0);
+    }
+
+
+    .menu-btn {
+
+        display: block;
+    }
+
+
+    .hero {
+
+        min-height: 650px;
+    }
+
+
+    .hero-bird {
+
+        width: 400px;
+
+        height: 400px;
+
+        right: -130px;
+
+        bottom: 20px;
+
+        opacity: .18;
+    }
+
+
+    .hero-content {
+
+        padding: 70px 0;
+    }
+
+
+    .hero h1 {
+
+        font-size: 45px;
+
+        letter-spacing: -1px;
+    }
+
+
+    .legal-container {
+
+        padding: 20px 0;
+
+        align-items: flex-start;
+    }
+
+
+    .legal-container > a {
+
+        display: none;
+    }
+
+
+    .section {
+
+        padding: 70px 0;
+    }
+
+
+    .section-heading-row {
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+        flex-direction: column;
+    }
+
+
+    .bird-id-container h2,
+    .shop-cta h2 {
+
+        font-size: 35px;
+    }
+
+}
+
+
+@media(max-width:550px) {
+
+    .category-grid,
+    .bird-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .category-image {
+
+        height: 220px;
+    }
+
+
+    .hero-buttons {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        max-width: 250px;
+    }
+
+
+    .hero-trust {
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+
+    .why-image {
+
+        height: 350px;
+    }
+
+
+    .experience-card {
+
+        right: 10px;
+
+        bottom: 15px;
+    }
+
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+
+    .footer-bottom {
+
+        flex-direction: column;
+    }
+
+
+    .nav-container {
+
+        height: 68px;
+    }
+
+
+    .logo {
+
+        font-size: 20px;
+    }
+
+
+    .logo-icon {
+
+        width: 34px;
+
+        height: 34px;
+    }
+
+}
