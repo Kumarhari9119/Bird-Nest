@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Shop | BirdNest</title>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+<div class="nav-container">
+
+<a href="index.html"
+   class="logo">
+
+<span class="logo-icon">
+
+<i class="fa-solid fa-dove"></i>
+
+</span>
+
+<span>
+Bird<span>Nest</span>
+</span>
+
+</a>
+
+
+<nav id="navMenu">
+
+<a href="index.html">
+Home
+</a>
+
+<a href="birds.html">
+Birds
+</a>
+
+<a href="products.html"
+   class="active">
+Shop
+</a>
+
+<a href="about.html">
+About
+</a>
+
+<a href="legal.html">
+Legal
+</a>
+
+<a href="contact.html">
+Contact
+</a>
+
+</nav>
+
+
+<div class="nav-actions">
+
+<button class="cart-btn"
+        onclick="openCart()">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<span id="cartCount">
+0
+</span>
+
+</button>
+
+<button class="menu-btn"
+        onclick="toggleMenu()">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<section class="section">
+
+<div class="section-heading">
+
+<span class="eyebrow">
+BIRDCARE STORE
+</span>
+
+<h2>
+Everything beyond the bird.
+</h2>
+
+<p>
+Build a safe, comfortable and enriching environment
+for your companion.
+</p>
+
+</div>
+
+
+<div class="bird-grid">
+
+
+<!-- CAGE -->
+
+<article class="bird-card">
+
+<div class="bird-image">
+
+<img src="assets/images/cage.jpg"
+     alt="Bird cage">
+
+</div>
+
+
+<div class="bird-info">
+
+<div class="bird-species">
+Housing
+</div>
+
+<h3>
+Starter Bird Cage
+</h3>
+
+<p class="scientific">
+Suitable for selected small companion birds.
+</p>
+
+
+<div class="bird-bottom">
+
+<strong class="price">
+₹2,499
+</strong>
+
+<button class="small-btn"
+        onclick="addToCart('Starter Bird Cage',2499)">
+
+Add
+
+</button>
+
+</div>
+
+</div>
+
+</article>
+
+
+<!-- FEEDER -->
+
+<article class="bird-card">
+
+<div class="bird-image">
+
+<img src="assets/images/feeder.jpg"
+     alt="Bird feeder">
+
+</div>
+
+
+<div class="bird-info">
+
+<div class="bird-species">
+Feeding
+</div>
+
+<h3>
+Hanging Feeder
+</h3>
+
+<p class="scientific">
+Easy-access feeding accessory.
+</p>
+
+
+<div class="bird-bottom">
+
+<strong class="price">
+₹299
+</strong>
+
+<button class="small-btn"
+        onclick="addToCart('Hanging Feeder',299)">
+
+Add
+
+</button>
+
+</div>
+
+</div>
+
+</article>
+
+
+<!-- PERCH -->
+
+<article class="bird-card">
+
+<div class="bird-image">
+
+<img src="assets/images/perch.jpg"
+     alt="Bird perch">
+
+</div>
+
+
+<div class="bird-info">
+
+<div class="bird-species">
+Enrichment
+</div>
+
+<h3>
+Natural Perch
+</h3>
+
+<p class="scientific">
+Perching and enrichment accessory.
+</p>
+
+
+<div class="bird-bottom">
+
+<strong class="price">
+₹199
+</strong>
+
+<button class="small-btn"
+        onclick="addToCart('Natural Perch',199)">
+
+Add
+
+</button>
+
+</div>
+
+</article>
+
+
+<!-- FOOD -->
+
+<article class="bird-card">
+
+<div class="bird-image">
+
+<img src="assets/images/bird-food.jpg"
+     alt="Bird food">
+
+</div>
+
+
+<div class="bird-info">
+
+<div class="bird-species">
+Nutrition
+</div>
+
+<h3>
+Bird Food Mix
+</h3>
+
+<p class="scientific">
+Seed-based feed for suitable companion birds.
+</p>
+
+
+<div class="bird-bottom">
+
+<strong class="price">
+₹349
+</strong>
+
+<button class="small-btn"
+        onclick="addToCart('Bird Food Mix',349)">
+
+Add
+
+</button>
+
+</div>
+
+</div>
+
+</article>
+
+
+</div>
+
+</section>
+
+
+<footer id="footer">
+
+<div class="footer-container">
+
+<div class="footer-brand">
+
+<a href="index.html"
+   class="logo footer-logo">
+
+<span class="logo-icon">
+
+<i class="fa-solid fa-dove"></i>
+
+</span>
+
+<span>
+Bird<span>Nest</span>
+</span>
+
+</a>
+
+<p>
+A responsible online marketplace for
+companion birds and bird-care products.
+</p>
+
+
+<div class="social-icons">
+
+<a href="#">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+</div>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Shop</h4>
+
+<a href="birds.html">Live Birds</a>
+<a href="products.html">Cages</a>
+<a href="products.html">Food</a>
+<a href="products.html">Feeders</a>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Information</h4>
+
+<a href="about.html">About Us</a>
+<a href="legal.html">Legal Policy</a>
+<a href="#">Delivery</a>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Contact</h4>
+
+<a href="contact.html">Contact Us</a>
+<a href="#">Become a Breeder</a>
+<a href="#">Veterinary Support</a>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<div>
+
+<hr>
+
+<p>
+© 2026 BirdNest | All Rights Reserved
+</p>
+
+</div>
+
+<p>
+Built with care for responsible aviculture.
+</p>
+
+</div>
+
+</footer>
+
+
+<!-- CART -->
+
+<div id="cartOverlay"
+     class="cart-overlay"
+     onclick="closeCart()">
+</div>
+
+
+<aside id="cartSidebar"
+       class="cart-sidebar">
+
+<div class="cart-header">
+
+<h3>
+Your Cart
+</h3>
+
+<button onclick="closeCart()">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+
+<div id="cartItems"
+     class="cart-items">
+
+</div>
+
+
+<div class="cart-footer">
+
+<div class="cart-total">
+
+<span>Total</span>
+
+<strong id="cartTotal">
+₹0
+</strong>
+
+</div>
+
+
+<button class="checkout-btn"
+        onclick="checkout()">
+
+Continue
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</button>
+
+</div>
+
+</aside>
+
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

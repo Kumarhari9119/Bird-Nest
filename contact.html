@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Contact | BirdNest</title>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+<div class="nav-container">
+
+<a href="index.html"
+   class="logo">
+
+<span class="logo-icon">
+<i class="fa-solid fa-dove"></i>
+</span>
+
+<span>
+Bird<span>Nest</span>
+</span>
+
+</a>
+
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="birds.html">Birds</a>
+<a href="products.html">Shop</a>
+<a href="about.html">About</a>
+<a href="legal.html">Legal</a>
+
+<a href="contact.html"
+   class="active">
+Contact
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<section class="section">
+
+<div class="section-heading">
+
+<span class="eyebrow">
+GET IN TOUCH
+</span>
+
+<h2>
+Let's talk birds.
+</h2>
+
+<p>
+Have a question about a bird, cage, food,
+delivery or becoming a verified breeder?
+</p>
+
+</div>
+
+
+<div style="
+max-width:700px;
+">
+
+
+<form onsubmit="submitContact(event)"
+      style="
+      display:grid;
+      gap:15px;
+      ">
+
+
+<input type="text"
+       placeholder="Your name"
+       required
+       style="
+       padding:15px;
+       border:1px solid #e5e7e4;
+       border-radius:10px;
+       outline:none;
+       ">
+
+
+<input type="tel"
+       placeholder="Phone number"
+       required
+       style="
+       padding:15px;
+       border:1px solid #e5e7e4;
+       border-radius:10px;
+       outline:none;
+       ">
+
+
+<input type="email"
+       placeholder="Email"
+       style="
+       padding:15px;
+       border:1px solid #e5e7e4;
+       border-radius:10px;
+       outline:none;
+       ">
+
+
+<select
+       style="
+       padding:15px;
+       border:1px solid #e5e7e4;
+       border-radius:10px;
+       outline:none;
+       ">
+
+<option>
+What can we help with?
+</option>
+
+<option>
+Bird enquiry
+</option>
+
+<option>
+Cage / accessory
+</option>
+
+<option>
+Food
+</option>
+
+<option>
+Delivery
+</option>
+
+<option>
+Become a breeder
+</option>
+
+<option>
+Veterinary support
+</option>
+
+</select>
+
+
+<textarea
+          rows="6"
+          placeholder="Your message"
+          required
+          style="
+          padding:15px;
+          border:1px solid #e5e7e4;
+          border-radius:10px;
+          outline:none;
+          resize:vertical;
+          "></textarea>
+
+
+<button class="btn btn-primary"
+        type="submit"
+        style="border:none;">
+
+Send Enquiry
+
+<i class="fa-solid fa-paper-plane"></i>
+
+</button>
+
+
+</form>
+
+</div>
+
+</section>
+
+
+<footer id="footer">
+
+<div class="footer-container">
+
+<div class="footer-brand">
+
+<a href="index.html"
+   class="logo footer-logo">
+
+<span class="logo-icon">
+<i class="fa-solid fa-dove"></i>
+</span>
+
+<span>
+Bird<span>Nest</span>
+</span>
+
+</a>
+
+<p>
+A responsible online marketplace for
+companion birds and bird-care products.
+</p>
+
+
+<div class="social-icons">
+
+<a href="#">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+</div>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Shop</h4>
+
+<a href="birds.html">Live Birds</a>
+<a href="products.html">Cages</a>
+<a href="products.html">Food</a>
+<a href="products.html">Feeders</a>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Information</h4>
+
+<a href="about.html">About Us</a>
+<a href="legal.html">Legal Policy</a>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Contact</h4>
+
+<a href="contact.html">Contact Us</a>
+<a href="#">Become a Breeder</a>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<div>
+
+<hr>
+
+<p>
+© 2026 BirdNest | All Rights Reserved
+</p>
+
+</div>
+
+<p>
+Built with care for responsible aviculture.
+</p>
+
+</div>
+
+</footer>
+
+
+<script>
+
+function submitContact(event) {
+
+    event.preventDefault();
+
+    alert(
+        "Thank you! Your enquiry has been received."
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>
